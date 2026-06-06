@@ -421,6 +421,65 @@
 
     .contact-item a:hover { color: var(--red); }
 
+    /* ── 문의 폼 ── */
+    .inquiry-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--red);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      padding: 14px 16px;
+      border: 1px solid #D8DDE3;
+      background: var(--white);
+      font-size: 14px;
+      color: var(--navy);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 0;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--navy);
+    }
+
+    .form-group textarea { resize: none; }
+
+    .form-submit {
+      padding: 16px;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .form-submit:hover { background: var(--red); }
+
     /* ── 푸터 ── */
     footer {
       padding: 28px 60px;
@@ -585,21 +644,50 @@
   <section class="contact" id="contact">
     <p class="section-label">Contact</p>
     <div class="contact-grid">
-      <h2>언제든지<br />문의하세요</h2>
-      <div class="contact-info">
-        <div class="contact-item">
-          <label>전화</label>
-          <a href="tel:053-939-8650">053-939-8650</a>
-        </div>
-        <div class="contact-item">
-          <label>이메일</label>
-          <a href="mailto:tono1024@hanmail.net">tono1024@hanmail.net</a>
-        </div>
-        <div class="contact-item">
-          <label>주소</label>
-          <p>대구광역시 북구 3공단로 3</p>
+      <div>
+        <h2>언제든지<br />문의하세요</h2>
+        <div class="contact-info" style="margin-top: 40px;">
+          <div class="contact-item">
+            <label>전화</label>
+            <a href="tel:053-939-8650">053-939-8650</a>
+          </div>
+          <div class="contact-item">
+            <label>이메일</label>
+            <a href="mailto:ljw4511@naver.com">ljw4511@naver.com</a>
+          </div>
+          <div class="contact-item">
+            <label>주소</label>
+            <p>대구광역시 북구 3공단로 3</p>
+          </div>
         </div>
       </div>
+
+      <!-- 문의 폼 -->
+      <form class="inquiry-form" action="https://formspree.io/f/ljw4511@naver.com" method="POST">
+        <div class="form-group">
+          <label>이름</label>
+          <input type="text" name="name" placeholder="홍길동" required />
+        </div>
+        <div class="form-group">
+          <label>연락처</label>
+          <input type="tel" name="phone" placeholder="010-0000-0000" required />
+        </div>
+        <div class="form-group">
+          <label>관심 공간</label>
+          <select name="space">
+            <option value="">선택해 주세요</option>
+            <option value="사무실">공유 사무실</option>
+            <option value="창고">공유 창고</option>
+            <option value="스튜디오">공유 스튜디오</option>
+            <option value="기타">기타</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>문의 내용</label>
+          <textarea name="message" rows="4" placeholder="문의하실 내용을 입력해 주세요"></textarea>
+        </div>
+        <button type="submit" class="form-submit">문의 보내기</button>
+      </form>
     </div>
   </section>
 
